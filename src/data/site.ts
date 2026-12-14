@@ -55,7 +55,7 @@ export const site = {
       description:
         "Satu aplikasi untuk Web, Desktop, dan Android, dengan data yang tetap bisa dipakai saat internet putus.",
       tags: ["Web · Desktop · Android", "Tetap jalan offline", "Sinkron otomatis"],
-      example: { label: "Absensi & Penggajian", slug: "absensi-penggajian" },
+      example: { label: "Manajemen Perusahaan", slug: "absensi-penggajian" },
     },
   ],
   // PRD §5.4. `visual` memilih ilustrasi CSS di Process.tsx.
@@ -121,6 +121,11 @@ export const site = {
       question: "Apakah angka di kalkulator sudah harga final?",
       answer:
         "Belum. Angka kalkulator adalah estimasi awal; harga akhir ditetapkan setelah sesi discovery.",
+    },
+    {
+      question: "Apa beda harga aplikasi siap pakai dengan pembuatan kustom?",
+      answer:
+        "Aplikasi siap pakai (Manajemen Sekolah dan Manajemen Perusahaan) sudah jadi sehingga biayanya lebih terjangkau dan bisa langsung digunakan. Harga promo awal yang tercantum adalah harga aplikasi saja (sekali bayar), belum termasuk pelatihan operator atau penyesuaian modul tambahan. Pembuatan kustom di kalkulator ditujukan untuk sistem yang dirancang dari nol sesuai alur unik bisnis Anda.",
     },
   ] as Faq[],
 };

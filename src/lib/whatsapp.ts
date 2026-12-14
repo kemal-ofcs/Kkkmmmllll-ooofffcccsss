@@ -4,6 +4,7 @@ import {
   type Config,
   estimate,
   formatRupiah,
+  type ReadyApp,
   scopes,
   timelines,
   visuals,
@@ -34,3 +35,19 @@ export const estimateUrl = (number: string, config: Config) =>
 /** Pesan umum tanpa estimasi (CTA penutup, PRD §5.8). */
 export const generalUrl = (number: string) =>
   `${waBase(number)}?text=${encodeURIComponent("Halo Kemal Office Studio! Saya ingin diskusi proyek baru.")}`;
+
+/** Pesan konsultasi aplikasi siap pakai (harga promo awal, aplikasi saja). */
+export function readyAppMessage(app: ReadyApp) {
+  return [
+    `Halo Kemal Office Studio! Saya tertarik dengan aplikasi siap pakai ${app.name}.`,
+    "",
+    `• Penawaran: ${app.promoLabel}`,
+    `• Harga Promo: ${formatRupiah(app.promoPrice)} (harga normal ${formatRupiah(app.normalPrice)})`,
+    "• Cakupan: Aplikasi saja (di luar pelatihan)",
+    "",
+    "Boleh info detail fitur dan cara pemesanannya?",
+  ].join("\n");
+}
+
+export const readyAppUrl = (number: string, app: ReadyApp) =>
+  `${waBase(number)}?text=${encodeURIComponent(readyAppMessage(app))}`;

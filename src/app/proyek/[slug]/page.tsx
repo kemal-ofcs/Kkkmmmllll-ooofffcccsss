@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Check, MessageCircle } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Reveal } from "@/components/motion/Reveal";
@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button";
 import { categoryLabels, getProject, projects } from "@/data/projects";
 import { site } from "@/data/site";
 import { picture } from "@/lib/picture";
+import { formatRupiah, getReadyApp } from "@/lib/pricing";
+import { readyAppUrl } from "@/lib/whatsapp";
 
 export function generateStaticParams() {
   return projects.map(({ slug }) => ({ slug }));
@@ -35,6 +37,7 @@ export default async function ProjectPage({ params }: PageProps<"/proyek/[slug]"
 
   const i = projects.indexOf(project);
   const next = projects[(i + 1) % projects.length];
+  const readyApp = getReadyApp(project.slug);
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
   const jsonLd = {
     "@context": "https://schema.org",
@@ -117,6 +120,27 @@ export default async function ProjectPage({ params }: PageProps<"/proyek/[slug]"
         </dl>
       )}
 
+      {project.hook && project.highlights && (
+        <section
+          aria-labelledby="keunggulan"
+          className="mt-12 rounded-lg border border-border bg-surface p-6 sm:p-8"
+        >
+          <p className="font-mono text-fg-muted text-label uppercase">Keunggulan Utama</p>
+          <h2 id="keunggulan" className="mt-2 font-bold font-heading text-title">
+            {project.hook.question}
+          </h2>
+          <p className="mt-3 max-w-3xl text-body-l text-fg-muted">{project.hook.answer}</p>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+            {project.highlights.map((item) => (
+              <li key={item} className="flex items-start gap-2.5 text-sm">
+                <Check className="mt-0.5 size-4 shrink-0 text-green" strokeWidth={2} aria-hidden />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       <div className="mt-section flex flex-col gap-16">
         {story.map((block) => (
           <Reveal key={block.title} className="grid gap-4 lg:grid-cols-12 lg:gap-10">
@@ -159,17 +183,50 @@ export default async function ProjectPage({ params }: PageProps<"/proyek/[slug]"
         </section>
       )}
 
-      <section className="mt-section flex flex-col items-start gap-6 rounded-lg border border-border bg-surface p-8 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
-        <div>
-          <h2 className="font-bold text-title">Punya proyek serupa?</h2>
-          <p className="mt-2 text-fg-muted">
-            Hitung estimasi biayanya dulu, lalu diskusikan lewat WhatsApp.
-          </p>
-        </div>
-        <Button asChild size="lg">
-          <a href="/#harga">Hitung Estimasi</a>
-        </Button>
-      </section>
+      {readyApp ? (
+        <section className="mt-section flex flex-col items-start gap-6 rounded-lg border border-border bg-surface p-8 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-xl">
+            <span className="inline-block rounded-sm bg-green-soft px-2.5 py-1 font-mono text-green text-label uppercase">
+              {readyApp.promoLabel}
+            </span>
+            <h2 className="mt-3 font-bold text-title">Gunakan {readyApp.name} Sekarang</h2>
+            <p className="mt-3 flex flex-wrap items-baseline gap-3 tabular-nums">
+              <span className="font-bold font-heading text-3xl">
+                {formatRupiah(readyApp.promoPrice)}
+              </span>
+              <span className="text-fg-muted text-base line-through">
+                {formatRupiah(readyApp.normalPrice)}
+              </span>
+            </p>
+            <p className="mt-2 text-fg-muted text-sm">
+              {readyApp.priceNote}. {readyApp.trainingNote}
+            </p>
+          </div>
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+            <Button asChild size="lg">
+              <a href={readyAppUrl(site.waNumber, readyApp)} target="_blank" rel="noopener">
+                <MessageCircle data-icon="inline-start" strokeWidth={1.75} />
+                Pesan via WhatsApp
+              </a>
+            </Button>
+            <Button asChild size="lg" variant="outline">
+              <a href="/#harga">Bandingkan dengan Kustom</a>
+            </Button>
+          </div>
+        </section>
+      ) : (
+        <section className="mt-section flex flex-col items-start gap-6 rounded-lg border border-border bg-surface p-8 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <h2 className="font-bold text-title">Punya proyek serupa?</h2>
+            <p className="mt-2 text-fg-muted">
+              Hitung estimasi biayanya dulu, lalu diskusikan lewat WhatsApp.
+            </p>
+          </div>
+          <Button asChild size="lg">
+            <a href="/#harga">Hitung Estimasi</a>
+          </Button>
+        </section>
+      )}
 
       {next.slug !== project.slug && (
         // <a>, bukan <Link>: Link ke /proyek/* akan tertangkap intercepting route (drawer).

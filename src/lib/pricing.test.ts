@@ -5,11 +5,13 @@ import {
   disabledReason,
   estimate,
   formatRupiah,
+  getReadyApp,
   normalize,
   packages,
+  readyApps,
   reasons,
 } from "./pricing";
-import { estimateMessage, estimateUrl } from "./whatsapp";
+import { estimateMessage, estimateUrl, readyAppMessage, readyAppUrl } from "./whatsapp";
 
 const cfg = (c: Partial<Config>): Config => ({ ...defaultConfig, ...c });
 
@@ -138,5 +140,42 @@ describe("WhatsApp (PRD §5.5.G)", () => {
     const url = new URL(estimateUrl("6285846153092", config));
     expect(url.origin + url.pathname).toBe("https://wa.me/6285846153092");
     expect(url.searchParams.get("text")).toBe(estimateMessage(config));
+  });
+});
+
+describe("aplikasi siap pakai (harga promo awal)", () => {
+  it("memuat Manajemen Sekolah (Rp 5 jt, normal Rp 8 jt) dan Manajemen Perusahaan (Rp 3,5 jt, normal Rp 6 jt)", () => {
+    const sekolah = getReadyApp("manajemen-sekolah");
+    const kantor = getReadyApp("absensi-penggajian");
+
+    expect(sekolah).toBeDefined();
+    expect(sekolah?.normalPrice).toBe(8_000_000);
+    expect(sekolah?.promoPrice).toBe(5_000_000);
+
+    expect(kantor).toBeDefined();
+    expect(kantor?.normalPrice).toBe(6_000_000);
+    expect(kantor?.promoPrice).toBe(3_500_000);
+
+    for (const app of readyApps) {
+      expect(app.promoPrice).toBeLessThan(app.normalPrice);
+    }
+    expect(getReadyApp("tidak-ada")).toBeUndefined();
+  });
+
+  it("pesan & URL WhatsApp memuat nama aplikasi, harga promo, harga normal, dan di luar pelatihan", () => {
+    const sekolah = getReadyApp("manajemen-sekolah");
+    expect(sekolah).toBeDefined();
+    if (!sekolah) return;
+
+    const msg = readyAppMessage(sekolah);
+    expect(msg).toContain("Manajemen Sekolah");
+    expect(msg).toContain("Harga Promo Awal");
+    expect(msg).toContain(formatRupiah(5_000_000));
+    expect(msg).toContain(formatRupiah(8_000_000));
+    expect(msg).toContain("Aplikasi saja (di luar pelatihan)");
+
+    const url = new URL(readyAppUrl("6285846153092", sekolah));
+    expect(url.origin + url.pathname).toBe("https://wa.me/6285846153092");
+    expect(url.searchParams.get("text")).toBe(msg);
   });
 });

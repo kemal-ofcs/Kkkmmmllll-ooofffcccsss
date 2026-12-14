@@ -4,6 +4,7 @@ import absensi1 from "@/media/absensi-penggajian/galeri-1.webp";
 import absensi2 from "@/media/absensi-penggajian/galeri-2.webp";
 import absensi3 from "@/media/absensi-penggajian/galeri-3.webp";
 import absensi4 from "@/media/absensi-penggajian/galeri-4.webp";
+import absensi5 from "@/media/absensi-penggajian/galeri-5.webp";
 import maklonCover from "@/media/maklonos/cover.webp";
 import maklon1 from "@/media/maklonos/galeri-1.webp";
 import maklon2 from "@/media/maklonos/galeri-2.webp";
@@ -40,6 +41,8 @@ export interface Project {
   featured: boolean;
   order: number;
   year: number;
+  hook?: { question: string; answer: string };
+  highlights?: string[];
 }
 
 export const categoryLabels: Record<ProjectCategory, string> = {
@@ -56,14 +59,26 @@ export const projects: Project[] = [
   {
     slug: "manajemen-sekolah",
     title: "Manajemen Sekolah",
-    tagline: "Absensi, akademik, sarpras, penggajian, dan situs PMB dalam satu aplikasi",
+    tagline:
+      "Absensi QR, presensi KBM, impor DAPODIK, tagihan SPP, penggajian, dan situs PMB dalam satu aplikasi",
     category: "sistem-internal",
     summary:
-      "Sistem operasional sekolah yang berjalan di Web, Desktop, dan Android, tetap bisa dipakai saat internet putus.",
+      "Sistem operasional sekolah siap pakai untuk mempercepat input data DAPODIK/Excel, absensi, tagihan SPP, dan penggajian, tetap jalan saat internet putus.",
+    hook: {
+      question: "Masih repot menginput data siswa dan mengoreksi rekap kehadiran satu per satu?",
+      answer:
+        "Aplikasi ini dirancang untuk mempercepat input massal dan koreksi data harian sekolah. Impor ratusan data peserta didik langsung dari DAPODIK atau Excel, catat presensi KBM serta tagihan SPP dalam satu layar, dan semua data langsung tersinkron saat internet kembali terhubung.",
+    },
+    highlights: [
+      "Impor dan ekspor data peserta didik dari DAPODIK serta Excel tanpa ketik ulang",
+      "Terminal QR absensi (kamera & pemindai USB/wireless) plus presensi KBM dengan deteksi anomali",
+      "Manajemen tagihan SPP, keringanan, kuitansi, dan penggajian guru dalam satu sistem",
+      "Tetap berjalan offline di Web, Desktop (Windows/macOS/Linux), dan Android",
+    ],
     challenge:
       "Sekolah mengelola kehadiran guru dan siswa, nilai, inventaris, UKS, gaji, dan pendaftaran siswa baru di aplikasi dan spreadsheet yang terpisah. Koneksi internet di sekolah juga tidak selalu stabil.",
     solution:
-      "Kami membangun satu aplikasi offline-first dengan database lokal yang tersinkron dua arah ke cloud. Modulnya mencakup absensi QR, presensi kelas, jurnal mengajar, leger dan nilai, bimbingan konseling, inventaris, UKS, penggajian, notifikasi WhatsApp, serta CMS untuk situs publik dan pendaftaran siswa baru (PMB). Hak akses diatur per peran, login mendukung 2FA.",
+      "Kami membangun satu aplikasi offline-first dengan database lokal yang tersinkron dua arah ke cloud. Modulnya mencakup impor dan ekspor data DAPODIK serta Excel, absensi QR, presensi kelas KBM, jurnal mengajar, leger dan nilai, tagihan SPP, bimbingan konseling, inventaris, UKS, penggajian, notifikasi WhatsApp, serta CMS untuk situs publik dan pendaftaran siswa baru (PMB). Hak akses diatur per peran, login mendukung 2FA.",
     result:
       "Satu basis kode berjalan di Web, Desktop (Windows/macOS/Linux), dan Android, dengan situs PMB publik yang kontennya dikelola langsung dari aplikasi.",
     metrics: [
@@ -73,13 +88,25 @@ export const projects: Project[] = [
     techStack: ["Next.js", "Tauri v2", "Rust", "SQLite", "Turso", "TypeScript"],
     cover: {
       src: sekolahCover,
-      alt: "Beranda Manajemen Sekolah dengan ringkasan kehadiran hari ini dan pintasan modul",
+      alt: "Dashboard Manajemen Sekolah dengan ringkasan kehadiran, proporsi, dan tren mingguan",
     },
     gallery: [
-      { src: sekolah1, alt: "Dashboard rekap kehadiran dengan grafik tren tujuh hari" },
-      { src: sekolah2, alt: "Struktur akademik: tahun ajaran, semester, dan jadwal mengajar" },
-      { src: sekolah3, alt: "Terminal absensi QR dengan kamera dan riwayat scan real-time" },
-      { src: sekolah4, alt: "Situs publik PMB yang kontennya dikelola dari aplikasi" },
+      {
+        src: sekolah1,
+        alt: "Direktori peserta didik dengan fitur impor dan ekspor DAPODIK serta Excel",
+      },
+      {
+        src: sekolah2,
+        alt: "Input presensi KBM per jam pelajaran dengan deteksi anomali kehadiran",
+      },
+      {
+        src: sekolah3,
+        alt: "Terminal absensi QR dengan kamera otomatis dan pemindai USB atau wireless",
+      },
+      {
+        src: sekolah4,
+        alt: "Modul tagihan siswa untuk memantau pembayaran dan tunggakan SPP",
+      },
     ],
     liveUrl: "https://page-sch-kos.vercel.app",
     featured: true,
@@ -88,31 +115,59 @@ export const projects: Project[] = [
   },
   {
     slug: "absensi-penggajian",
-    title: "Absensi & Penggajian Perusahaan",
-    tagline: "Absensi QR, shift, dan payroll lengkap dengan PPh 21 dan BPJS",
+    title: "Manajemen Perusahaan",
+    tagline:
+      "Input & koreksi absensi massal, audit kualitas, payroll, HRIS, inventaris, dan pembukuan dalam satu aplikasi",
     category: "sistem-internal",
     summary:
-      "Absensi karyawan berbasis QR dan geofence yang langsung mengalir ke perhitungan gaji, lembur, PPh 21, dan BPJS.",
+      "Aplikasi operasional perusahaan siap pakai yang mempercepat input absensi massal, koreksi admin, payroll PPh 21 & BPJS, hingga kontrol inventaris dan pembukuan.",
+    hook: {
+      question: "Capek menginput dan mengoreksi data absensi karyawan satu per satu?",
+      answer:
+        "Dirancang untuk mempercepat pekerjaan admin harian. Input absensi manual hingga 500 karyawan sekaligus, koreksi data 50 orang dalam satu form, atur penugasan shift pengganti (backup), dan jalankan audit kualitas otomatis sebelum masuk ke perhitungan gaji.",
+    },
+    highlights: [
+      "Input absensi manual hingga 500 karyawan sekaligus dan koreksi admin hingga 50 orang dalam satu layar",
+      "Penugasan shift pengganti (backup) serta audit kualitas absensi otomatis sebelum penggajian",
+      "Payroll lengkap dengan lembur berjenjang PP 35/2021, PPh 21 TER, dan BPJS",
+      "Dilengkapi modul HRIS kepegawaian, inventaris aset, dan pembukuan dasar dalam satu aplikasi offline-first",
+    ],
     challenge:
-      "Rekap kehadiran dan gaji dihitung manual setiap periode: jam lembur, keterlambatan, potongan PPh 21, dan BPJS dicocokkan satu per satu, sehingga rawan salah dan memakan waktu.",
+      "Rekap kehadiran, koreksi keterlambatan, pengelolaan stok kantor, hingga pembukuan dasar sering tersebar di banyak spreadsheet terpisah. Perhitungan lembur, PPh 21, dan BPJS harus dicocokkan manual setiap periode, sehingga rawan salah dan memakan waktu.",
     solution:
-      "Karyawan absen dengan memindai kartu QR terenkripsi di dalam radius kantor. Sistem mengatur shift (termasuk shift malam lintas hari), kalender libur, dan koreksi kehadiran dengan jejak audit. Payroll menghitung upah lembur berjenjang sesuai PP 35/2021, PPh 21 metode TER, serta BPJS Kesehatan dan Ketenagakerjaan, lalu mencetak slip dan ID card CR80.",
+      "Kami menyatukan operasional harian dalam satu sistem offline-first: karyawan absen memindai QR terenkripsi, admin dapat menginput absensi massal hingga 500 orang, melakukan koreksi cepat hingga 50 karyawan, menugaskan shift backup, dan memeriksa skor lewat Audit Kualitas. Data mengalir ke payroll (PP 35/2021, PPh 21 TER, BPJS), HRIS, inventaris aset (mutasi, servis, opname, kedaluwarsa), dan pembukuan double-entry.",
     result:
-      "Rekap kehadiran sampai estimasi take home pay tersedia dari data yang sama, di Web, Desktop, dan Android.",
-    metrics: [{ label: "Platform dari satu basis kode", value: "3" }],
+      "Seluruh alur dari input dan koreksi kehadiran sampai payroll, HRIS, inventaris, dan pembukuan berjalan dari satu sumber data di Web, Desktop, dan Android.",
+    metrics: [
+      { label: "Platform dari satu basis kode", value: "3" },
+      { label: "Impor absensi per proses", value: "500" },
+    ],
     techStack: ["Next.js", "Tauri v2", "Rust", "SQLite", "Turso", "TypeScript"],
     cover: {
       src: absensiCover,
-      alt: "Beranda absensi dengan ringkasan kehadiran karyawan hari ini",
+      alt: "Operasional absensi mode gelap dengan tab Koreksi Admin, Penugasan Backup, dan Import Manual",
     },
     gallery: [
       {
         src: absensi1,
-        alt: "Pengaturan shift kerja dengan toleransi keterlambatan dan shift malam",
+        alt: "Form Import Manual untuk menginput absensi hingga 500 karyawan sekaligus",
       },
-      { src: absensi2, alt: "Dashboard rekapitulasi absensi dengan tren tujuh hari" },
-      { src: absensi3, alt: "Kalender hari libur nasional dan cuti bersama" },
-      { src: absensi4, alt: "Terminal absensi QR" },
+      {
+        src: absensi2,
+        alt: "Audit Kualitas Absensi otomatis dengan skor kesehatan data dan filter temuan",
+      },
+      {
+        src: absensi3,
+        alt: "Modul Inventaris Aset untuk memantau stok, kedaluwarsa, peminjaman, dan opname",
+      },
+      {
+        src: absensi4,
+        alt: "Modul Pembukuan dengan jurnal, buku besar, neraca saldo, dan tutup buku",
+      },
+      {
+        src: absensi5,
+        alt: "Dashboard Manajemen Perusahaan dengan rekap kehadiran dan ekspor Excel",
+      },
     ],
     featured: false,
     order: 2,

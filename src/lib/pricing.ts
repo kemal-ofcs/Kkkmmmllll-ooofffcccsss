@@ -171,3 +171,54 @@ export const packages = [
 }));
 
 export const formatRupiah = (n: number) => `Rp ${n.toLocaleString("id-ID")}`;
+
+// --- Aplikasi Siap Pakai (Promo Awal, di luar pelatihan) ---
+
+export interface ReadyApp {
+  slug: string;
+  name: string;
+  normalPrice: number;
+  promoPrice: number;
+  promoLabel: string;
+  priceNote: string;
+  trainingNote: string;
+  summary: string;
+  highlights: readonly string[];
+}
+
+export const readyApps: readonly ReadyApp[] = [
+  {
+    slug: "manajemen-sekolah",
+    name: "Manajemen Sekolah",
+    normalPrice: 8_000_000,
+    promoPrice: 5_000_000,
+    promoLabel: "Harga Promo Awal",
+    priceNote: "Khusus aplikasi saja (sekali bayar), belum termasuk pelatihan",
+    trainingNote: "Pelatihan operator, migrasi data, dan kustomisasi tambahan tersedia terpisah.",
+    summary:
+      "Impor data siswa dari DAPODIK & Excel, absensi QR, presensi KBM, tagihan SPP, hingga penggajian dalam satu aplikasi yang tetap jalan saat offline.",
+    highlights: [
+      "Impor dan ekspor data peserta didik dari DAPODIK serta Excel tanpa ketik ulang",
+      "Absensi QR (kamera & pemindai USB/wireless) plus presensi KBM per jam pelajaran",
+      "Tagihan SPP, penggajian, dan situs PMB menyatu dalam satu sistem offline-first",
+    ],
+  },
+  {
+    slug: "absensi-penggajian",
+    name: "Manajemen Perusahaan",
+    normalPrice: 6_000_000,
+    promoPrice: 3_500_000,
+    promoLabel: "Harga Promo Awal",
+    priceNote: "Khusus aplikasi saja (sekali bayar), belum termasuk pelatihan",
+    trainingNote: "Pelatihan tim admin, migrasi data, dan kustomisasi tambahan tersedia terpisah.",
+    summary:
+      "Input absensi massal hingga 500 karyawan, koreksi admin cepat, audit kualitas, payroll, HRIS, inventaris aset, dan pembukuan dasar.",
+    highlights: [
+      "Input absensi manual hingga 500 karyawan sekaligus dan koreksi admin hingga 50 orang dalam satu layar",
+      "Penugasan shift pengganti (backup) dan audit kualitas absensi otomatis sebelum hitung gaji",
+      "Mencakup HRIS, payroll (lembur, PPh 21, BPJS), inventaris aset, dan pembukuan dasar",
+    ],
+  },
+];
+
+export const getReadyApp = (slug: string) => readyApps.find((app) => app.slug === slug);
