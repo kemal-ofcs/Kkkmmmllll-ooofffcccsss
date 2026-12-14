@@ -71,7 +71,8 @@ export function Hero() {
               : `Antrean Penuh · Buka Lagi ${reopenMonth}`}
           </p>
           <h1 className="mt-6 max-w-5xl font-bold text-display-xl">
-            Software Kustom untuk Bisnis yang Sedang <span className="text-accent">Bertumbuh.</span>
+            Website &amp; Aplikasi Kustom untuk Bisnis yang{" "}
+            <span className="text-accent">Bertumbuh.</span>
           </h1>
           <p className="mt-6 max-w-2xl text-body-l text-fg-muted">{site.description}</p>
           <div className="mt-10 flex flex-wrap gap-3">

@@ -39,13 +39,23 @@ export function Pricing() {
                   </span>
                   <h4 className="mt-3 font-bold font-heading text-title">{app.name}</h4>
                   <p className="mt-2 text-fg-muted text-sm">{app.summary}</p>
-                  {/* <a> biasa agar membuka halaman penuh studi kasus, bukan drawer */}
-                  <a
-                    href={`/proyek/${app.slug}`}
-                    className="mt-3 inline-block rounded-sm text-accent text-sm hover:underline"
-                  >
-                    Lihat fitur &amp; screenshot
-                  </a>
+                  <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                    {/* <a> biasa agar membuka halaman penuh studi kasus, bukan drawer */}
+                    <a
+                      href={`/proyek/${app.slug}`}
+                      className="rounded-sm text-accent hover:underline"
+                    >
+                      Lihat fitur &amp; screenshot
+                    </a>
+                    <a
+                      href={
+                        app.slug === "manajemen-sekolah" ? "/aplikasi-sekolah" : "/aplikasi-kantor"
+                      }
+                      className="rounded-sm text-accent hover:underline"
+                    >
+                      Halaman solusi
+                    </a>
+                  </div>
                 </div>
 
                 <ul className="flex flex-col gap-2 text-sm lg:col-span-5">
@@ -97,7 +107,11 @@ export function Pricing() {
           </h3>
           <p className="mt-3 text-fg-muted">
             Pilih paket dasar atau atur spesifikasi di kalkulator untuk mendapatkan estimasi biaya
-            awal.
+            awal.{" "}
+            <a href="/jasa-pembuatan-website" className="rounded-sm text-accent hover:underline">
+              Lihat detail jasa pembuatan website &amp; aplikasi
+            </a>
+            .
           </p>
         </div>
         <CostEstimator waNumber={site.waNumber} />

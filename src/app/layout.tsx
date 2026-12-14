@@ -36,7 +36,31 @@ export const metadata: Metadata = {
     template: `%s · ${site.name}`,
   },
   description: site.description,
-  openGraph: { type: "website", locale: "id_ID", siteName: site.name },
+  keywords: [
+    "jasa pembuatan website",
+    "jasa pembuatan website dan aplikasi murah",
+    "aplikasi sekolah",
+    "aplikasi manajemen sekolah",
+    "aplikasi absensi sekolah QR",
+    "aplikasi kantor",
+    "aplikasi absensi dan penggajian karyawan",
+    "aplikasi HRIS payroll offline",
+    "aplikasi web kustom",
+    "aplikasi sekali bayar",
+  ],
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    siteName: site.name,
+    title: `${site.name} · ${site.tagline}`,
+    description: site.description,
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION && {
+    verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION },
+  }),
 };
 
 export default function RootLayout({ children, modal }: LayoutProps<"/">) {

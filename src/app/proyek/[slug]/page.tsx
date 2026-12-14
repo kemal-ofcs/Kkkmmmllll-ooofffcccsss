@@ -18,15 +18,19 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/proyek/[slug]">): Promise<Metadata> {
   const project = getProject((await params).slug);
   if (!project) return {};
+  const title = project.seoTitle ?? project.title;
+  const description = project.seoDescription ?? project.summary;
   return {
-    title: project.title,
-    description: project.summary,
+    title,
+    description,
+    keywords: project.keywords,
     alternates: { canonical: `/proyek/${project.slug}` },
     openGraph: {
-      title: project.title,
-      description: project.summary,
+      title,
+      description,
       images: [{ url: project.cover.src.src, alt: project.cover.alt }],
     },
+    twitter: { card: "summary_large_image" },
   };
 }
 
@@ -39,16 +43,60 @@ export default async function ProjectPage({ params }: PageProps<"/proyek/[slug]"
   const next = projects[(i + 1) % projects.length];
   const readyApp = getReadyApp(project.slug);
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  const pageUrl = new URL(`/proyek/${project.slug}`, siteUrl).href;
+  const imageUrl = new URL(project.cover.src.src, siteUrl).href;
+  const applicationCategory =
+    project.slug === "manajemen-sekolah" ? "EducationalApplication" : "BusinessApplication";
+
+  const mainEntity = readyApp
+    ? {
+        "@type": "SoftwareApplication",
+        name: project.title,
+        description: project.seoDescription ?? project.summary,
+        applicationCategory,
+        operatingSystem: "Web, Windows, macOS, Linux, Android",
+        image: imageUrl,
+        url: pageUrl,
+        featureList: project.highlights,
+        keywords: [...(project.keywords ?? []), ...project.techStack].join(", "),
+        offers: {
+          "@type": "Offer",
+          price: readyApp.promoPrice,
+          priceCurrency: "IDR",
+          availability: "https://schema.org/InStock",
+          url: pageUrl,
+        },
+        creator: { "@type": "Organization", name: site.name, url: siteUrl },
+      }
+    : {
+        "@type": "CreativeWork",
+        name: project.title,
+        description: project.seoDescription ?? project.summary,
+        image: imageUrl,
+        url: pageUrl,
+        dateCreated: String(project.year),
+        keywords: [...(project.keywords ?? []), ...project.techStack].join(", "),
+        creator: { "@type": "Organization", name: site.name, url: siteUrl },
+      };
+
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "CreativeWork",
-    name: project.title,
-    description: project.summary,
-    image: new URL(project.cover.src.src, siteUrl).href,
-    url: new URL(`/proyek/${project.slug}`, siteUrl).href,
-    dateCreated: String(project.year),
-    keywords: project.techStack.join(", "),
-    creator: { "@type": "Organization", name: site.name, url: siteUrl },
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Beranda", item: siteUrl },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Proyek",
+            item: new URL("/#proyek", siteUrl).href,
+          },
+          { "@type": "ListItem", position: 3, name: project.title, item: pageUrl },
+        ],
+      },
+      mainEntity,
+    ],
   };
 
   const story = [
@@ -95,6 +143,17 @@ export default async function ProjectPage({ params }: PageProps<"/proyek/[slug]"
               >
                 Lihat versi live
                 <ArrowUpRight className="size-3.5" strokeWidth={1.75} />
+              </a>
+            </>
+          )}
+          {project.solutionHref && (
+            <>
+              <span aria-hidden>·</span>
+              <a
+                href={project.solutionHref}
+                className="inline-flex items-center gap-1 rounded-sm text-accent hover:underline"
+              >
+                Halaman solusi lengkap
               </a>
             </>
           )}

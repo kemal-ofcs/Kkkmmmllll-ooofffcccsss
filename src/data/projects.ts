@@ -26,6 +26,10 @@ export interface Media {
 export interface Project {
   slug: string;
   title: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  keywords?: string[];
+  solutionHref?: string;
   tagline: string;
   category: ProjectCategory;
   summary: string; // 1–2 kalimat untuk kartu & drawer
@@ -59,6 +63,18 @@ export const projects: Project[] = [
   {
     slug: "manajemen-sekolah",
     title: "Manajemen Sekolah",
+    seoTitle: "Aplikasi Manajemen Sekolah: Absensi QR, DAPODIK, SPP & Gaji",
+    seoDescription:
+      "Aplikasi sekolah siap pakai (sekali bayar, offline-first) untuk impor DAPODIK & Excel, absensi QR, presensi KBM, tagihan SPP, penggajian guru, dan situs PMB.",
+    keywords: [
+      "aplikasi sekolah",
+      "aplikasi manajemen sekolah",
+      "aplikasi absensi sekolah QR",
+      "impor DAPODIK",
+      "aplikasi tagihan SPP",
+      "aplikasi sekolah sekali bayar",
+    ],
+    solutionHref: "/aplikasi-sekolah",
     tagline:
       "Absensi QR, presensi KBM, impor DAPODIK, tagihan SPP, penggajian, dan situs PMB dalam satu aplikasi",
     category: "sistem-internal",
@@ -116,6 +132,18 @@ export const projects: Project[] = [
   {
     slug: "absensi-penggajian",
     title: "Manajemen Perusahaan",
+    seoTitle: "Aplikasi Kantor & Absensi Karyawan: Payroll PPh 21, HRIS & Aset",
+    seoDescription:
+      "Aplikasi kantor siap pakai (sekali bayar, offline-first) untuk input absensi 500 karyawan, koreksi cepat, payroll PPh 21 & BPJS, HRIS, inventaris, dan pembukuan.",
+    keywords: [
+      "aplikasi kantor",
+      "aplikasi absensi karyawan",
+      "aplikasi penggajian payroll",
+      "aplikasi HRIS offline",
+      "payroll PPh 21 BPJS",
+      "aplikasi kantor sekali bayar",
+    ],
+    solutionHref: "/aplikasi-kantor",
     tagline:
       "Input & koreksi absensi massal, audit kualitas, payroll, HRIS, inventaris, dan pembukuan dalam satu aplikasi",
     category: "sistem-internal",
@@ -177,6 +205,15 @@ export const projects: Project[] = [
     // Nama produk belum final (lihat catatan di chat 2026-10-09).
     slug: "maklonos",
     title: "MaklonOS",
+    seoTitle: "MaklonOS: Sistem Operasi & Aplikasi Internal Perusahaan Maklon",
+    seoDescription:
+      "Studi kasus pembuatan aplikasi internal kustom untuk perusahaan maklon: CRM, tiket sampel RnD, kalkulator HPP, finance, produksi, dan notifikasi Telegram.",
+    keywords: [
+      "aplikasi perusahaan maklon",
+      "sistem internal perusahaan",
+      "aplikasi operasional kustom",
+      "jasa buat aplikasi kantor",
+    ],
     tagline: "Sistem operasi perusahaan maklon, dari lead sampai barang terkirim",
     category: "sistem-internal",
     summary:

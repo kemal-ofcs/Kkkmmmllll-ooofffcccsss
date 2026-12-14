@@ -12,9 +12,9 @@ export interface Faq {
 
 export const site = {
   name: "Kemal Office Studio",
-  tagline: "Studio Web & Software Kustom",
+  tagline: "Jasa Pembuatan Website & Aplikasi",
   description:
-    "Web app, sistem operasional internal, dan dashboard data yang dibangun rapi, dari perencanaan hingga rilis.",
+    "Jasa pembuatan website dan aplikasi kustom terjangkau, plus aplikasi sekolah dan aplikasi kantor siap pakai (sekali bayar) yang tetap jalan offline.",
   waNumber: process.env.NEXT_PUBLIC_WA_NUMBER ?? "",
   email: "kemalofficestudio@gmail.com",
   availability: {

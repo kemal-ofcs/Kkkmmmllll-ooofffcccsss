@@ -10,6 +10,12 @@ const nav = [
   { href: "/#faq", label: "FAQ" },
 ];
 
+const solutionNav = [
+  { href: "/aplikasi-sekolah", label: "Aplikasi Sekolah" },
+  { href: "/aplikasi-kantor", label: "Aplikasi Kantor" },
+  { href: "/jasa-pembuatan-website", label: "Jasa Pembuatan Website" },
+];
+
 // 6285846153092 -> +62 858-4615-3092
 const phone = (n: string) => `+${n.slice(0, 2)} ${n.slice(2, 5)}-${n.slice(5, 9)}-${n.slice(9)}`;
 
@@ -60,18 +66,32 @@ export function Footer() {
         </div>
 
         <div className="flex flex-col gap-8 lg:col-span-5">
-          <nav aria-label="Navigasi footer">
-            <p className="font-mono text-fg-muted text-label uppercase">Halaman</p>
-            <ul className="mt-3 flex flex-col gap-2">
-              {nav.map((item) => (
-                <li key={item.href}>
-                  <a href={item.href} className="rounded-sm hover:text-accent">
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <div className="grid grid-cols-2 gap-8">
+            <nav aria-label="Navigasi footer">
+              <p className="font-mono text-fg-muted text-label uppercase">Halaman</p>
+              <ul className="mt-3 flex flex-col gap-2">
+                {nav.map((item) => (
+                  <li key={item.href}>
+                    <a href={item.href} className="rounded-sm hover:text-accent">
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <nav aria-label="Solusi">
+              <p className="font-mono text-fg-muted text-label uppercase">Solusi</p>
+              <ul className="mt-3 flex flex-col gap-2">
+                {solutionNav.map((item) => (
+                  <li key={item.href}>
+                    <a href={item.href} className="rounded-sm hover:text-accent">
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
           <div className="text-fg-muted text-sm">
             <a href="/kebijakan-privasi" className="rounded-sm text-fg hover:text-accent">
               Kebijakan Privasi

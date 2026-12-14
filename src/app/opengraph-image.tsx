@@ -36,10 +36,10 @@ export default function OpengraphImage() {
             letterSpacing: -2,
           }}
         >
-          Software Kustom untuk Bisnis yang Sedang Bertumbuh.
+          Website &amp; Aplikasi Kustom untuk Bisnis yang Bertumbuh.
         </div>
         <div style={{ display: "flex", fontSize: 32, color: "#8FA3BF" }}>
-          {site.name} · Web App, Sistem Internal, Dashboard
+          {site.name} · Website, Aplikasi Sekolah &amp; Kantor
         </div>
       </div>
     </div>,
